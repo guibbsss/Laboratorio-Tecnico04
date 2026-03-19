@@ -4,6 +4,7 @@ from src.attention import scaled_dot_product_attention
 from src.ffn import ffn
 from src.add_norm import add_norm
 from src.encoder import EncoderBlock
+from src.decoder import DecoderBlock
 
 batch = 1
 seq = 5
@@ -37,3 +38,17 @@ encoder = EncoderBlock(d_model)
 Z = encoder.forward(X)
 
 print(Z.shape)
+
+batch = 1
+seq_enc = 5
+seq_dec = 4
+d_model = 512
+
+encoder_output = np.random.randn(batch, seq_enc, d_model)
+decoder_input = np.random.randn(batch, seq_dec, d_model)
+
+decoder = DecoderBlock(d_model)
+
+output = decoder.forward(decoder_input, encoder_output)
+
+print(output.shape)
