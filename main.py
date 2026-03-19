@@ -52,3 +52,40 @@ decoder = DecoderBlock(d_model)
 output = decoder.forward(decoder_input, encoder_output)
 
 print(output.shape)
+
+
+import numpy as np
+
+from src.transformer import Transformer
+
+
+d_model = 512
+
+model = Transformer(d_model)
+
+encoder_input = np.random.randn(1, 2, d_model)
+
+vocab = ["<START>", "Thinking", "Machines", "are", "cool", "<EOS>"]
+
+sequence = ["<START>"]
+
+while True:
+
+    decoder_input = np.random.randn(1, len(sequence), d_model)
+
+    output = model.forward(encoder_input, decoder_input)
+
+    logits = np.random.randn(len(vocab))
+
+    probs = np.exp(logits) / np.sum(np.exp(logits))
+
+    next_index = np.argmax(probs)
+
+    next_token = vocab[next_index]
+
+    sequence.append(next_token)
+
+    if next_token == "<EOS>" or len(sequence) > 10:
+        break
+
+print(sequence)
