@@ -83,4 +83,4 @@ O programa irá gerar uma sequência simulando o processo de inferência do mode
 
 ## Observação
 
-Partes geradas/complementadas com IA, revisadas por [Seu Nome].
+Partes geradas/complementadas com IA, revisadas por Guilherme Ruben.
